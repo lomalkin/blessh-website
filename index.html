@@ -14,7 +14,7 @@
   <a class="brand" href="#">blessh</a>
   <nav>
     <a href="#install">Install</a>
-    <a href="#how">How it works</a>
+    <a href="#use">Use</a>
     <a href="#platforms">Platforms</a>
     <a href="https://github.com/lomalkin/blessh">GitHub</a>
   </nav>
@@ -26,6 +26,10 @@
   <h1>SSH over Bluetooth Low&nbsp;Energy</h1>
   <p class="lead">A second way into a headless board: no network, no IP address, no pairing.</p>
   <pre class="cmd big"><code><span class="prompt">$</span> blessh alice@my-pi</code></pre>
+  <p class="actions">
+    <a class="button primary" href="#install">Install</a>
+    <a class="button" href="https://github.com/lomalkin/blessh">GitHub</a>
+  </p>
   <ul class="chips">
     <li>no pairing</li>
     <li>no network</li>
@@ -34,33 +38,6 @@
   </ul>
   <img class="demo" src="assets/demo.gif" width="1200" height="620"
        alt="blessh lists the servers in range; a key press opens an SSH session on a Raspberry Pi">
-</section>
-
-<section id="why">
-  <h2>What it is for</h2>
-  <div class="cards">
-    <div class="card">
-      <div class="icon" aria-hidden="true">
-        <svg viewBox="0 0 48 48"><path d="M6 19a26 26 0 0 1 36 0M12 26a17 17 0 0 1 24 0M18 33a9 9 0 0 1 12 0"/><circle cx="24" cy="39" r="2" class="fill"/></svg>
-      </div>
-      <h3>Set up Wi-Fi</h3>
-      <p>Bring a board to a new place and join its network from the board itself. No access point, no SD card edits.</p>
-    </div>
-    <div class="card">
-      <div class="icon" aria-hidden="true">
-        <svg viewBox="0 0 48 48"><path d="M6 19a26 26 0 0 1 36 0M12 26a17 17 0 0 1 24 0M18 33a9 9 0 0 1 12 0M8 8l32 34"/></svg>
-      </div>
-      <h3>Fix a broken network</h3>
-      <p>The network is down and the session stays up. No serial cable, no monitor, no adapter to find.</p>
-    </div>
-    <div class="card">
-      <div class="icon" aria-hidden="true">
-        <svg viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="3"/><path d="M21 37h6"/></svg>
-      </div>
-      <h3>From a phone</h3>
-      <p>A board in a backpack, a shell on Android. About 30&nbsp;KB/s: enough for a terminal and small files.</p>
-    </div>
-  </div>
 </section>
 
 <section id="how">
@@ -92,39 +69,103 @@
     </div>
     <div class="tunnel">one ordinary SSH session, end to end: SSH encrypts and authenticates, the radio link only carries bytes</div>
   </div>
+</section>
+
+<section id="install">
+  <h2>Install</h2>
+  <p class="sub">One program, <code>blessh</code>, is the client and the server.</p>
+
+  <div class="os">
+    <div class="os-name">
+      <h3>Linux</h3>
+      <p>Debian, Ubuntu, Raspberry Pi OS</p>
+    </div>
+    <div class="os-cmds">
+      <p class="label">On the device to log in to: client and server, the server on</p>
+      <pre class="cmd" data-copy><code>curl -fsSL https://github.com/lomalkin/blessh/releases/latest/download/install.sh | sh -s -- --server</code></pre>
+      <p class="label">On the machine you log in from: client only</p>
+      <pre class="cmd" data-copy><code>curl -fsSL https://github.com/lomalkin/blessh/releases/latest/download/install.sh | sh</code></pre>
+    </div>
+  </div>
+
+  <div class="os">
+    <div class="os-name">
+      <h3>macOS</h3>
+      <p>Homebrew</p>
+    </div>
+    <div class="os-cmds">
+      <p class="label">The client</p>
+      <pre class="cmd" data-copy><code>brew install lomalkin/tap/blessh</code></pre>
+      <p class="label">To log in to this Mac as well (optional)</p>
+      <pre class="cmd" data-copy><code>blessh server enable</code></pre>
+    </div>
+  </div>
+
+  <div class="os">
+    <div class="os-name">
+      <h3>Android</h3>
+      <p>7 and later</p>
+    </div>
+    <div class="os-cmds">
+      <p class="label">The client: ConnectBot with a blessh transport</p>
+      <p><a class="button" href="https://github.com/lomalkin/connectbot-blessh/releases">Download ConnectBot blessh</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="use">
+  <h2>Use</h2>
+  <div class="anatomy" role="img" aria-label="blessh alice@my-pi: alice is the user on the device, my-pi is the name the server advertises, by default its host name.">
+    <pre class="cmd big"><code><span class="prompt">$</span> blessh <span class="u">alice</span>@<span class="n">my-pi</span></code></pre>
+    <div class="legend2">
+      <span><i class="u"></i>the user on the device</span>
+      <span><i class="n"></i>the name the server advertises: its host name</span>
+    </div>
+  </div>
+  <dl class="uses">
+    <div><dt><pre class="cmd" data-copy><code>blessh</code></pre></dt><dd>Lists the servers in range. Press a server's key to open a session.</dd></div>
+    <div><dt><pre class="cmd" data-copy><code>blessh alice@my-pi</code></pre></dt><dd>Logs in as <code>alice</code> on the server named <code>my-pi</code>.</dd></div>
+    <div><dt><pre class="cmd" data-copy><code>blessh my-pi</code></pre></dt><dd>The same with your current user name, as <code>ssh</code> does.</dd></div>
+    <div><dt><pre class="cmd" data-copy><code>blessh alice@my-pi uptime</code></pre></dt><dd>Runs one command and returns.</dd></div>
+  </dl>
+  <p class="sub after">blessh runs the system <code>ssh</code>: its options, keys and <code>~/.ssh/config</code> apply. More in the <a href="https://github.com/lomalkin/blessh#usage">README</a>.</p>
+</section>
+
+<section id="why">
+  <h2>What it is for</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M6 19a26 26 0 0 1 36 0M12 26a17 17 0 0 1 24 0M18 33a9 9 0 0 1 12 0"/><circle cx="24" cy="39" r="2" class="fill"/></svg>
+      </div>
+      <h3>Set up Wi-Fi</h3>
+      <p>Bring a board to a new place and join its network from the board itself. No access point, no SD card edits.</p>
+    </div>
+    <div class="card">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M6 19a26 26 0 0 1 36 0M12 26a17 17 0 0 1 24 0M18 33a9 9 0 0 1 12 0M8 8l32 34"/></svg>
+      </div>
+      <h3>Fix a broken network</h3>
+      <p>The network is down and the session stays up. No serial cable, no monitor, no adapter to find.</p>
+    </div>
+    <div class="card">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="3"/><path d="M21 37h6"/></svg>
+      </div>
+      <h3>From a phone</h3>
+      <p>A board in a backpack, a shell on Android. About 30&nbsp;KB/s: enough for a terminal and small files.</p>
+    </div>
+  </div>
+</section>
+
+<section id="principles">
+  <h2>Principles</h2>
   <ul class="facts">
     <li><b>Security is SSH's.</b> The client pins the host key; users log in with their keys or password. The Bluetooth link is not paired.</li>
     <li><b>Your sshd, your rules.</b> <code>sshd_config</code> and <code>authorized_keys</code> work as before, now over Bluetooth too.</li>
     <li><b>The system stays as it is.</b> The Bluetooth stack is not reconfigured; other Bluetooth devices keep working.</li>
     <li><b>An open protocol.</b> A <a href="https://github.com/lomalkin/blessh/blob/dev/docs/protocol.md">specification</a> with test vectors, for other implementations.</li>
   </ul>
-</section>
-
-<section id="install">
-  <h2>Install</h2>
-  <p class="sub">One program, <code>blessh</code>, is the client and the server.</p>
-  <div class="cols">
-    <div>
-      <h3>Debian, Ubuntu, Raspberry Pi OS</h3>
-      <p>Client and server, the server on:</p>
-      <pre class="cmd"><code>curl -fsSL https://github.com/lomalkin/blessh/releases/latest/download/install.sh | sh -s -- --server</code></pre>
-      <p>Client only:</p>
-      <pre class="cmd"><code>curl -fsSL https://github.com/lomalkin/blessh/releases/latest/download/install.sh | sh</code></pre>
-    </div>
-    <div>
-      <h3>macOS</h3>
-      <pre class="cmd"><code>brew install lomalkin/tap/blessh</code></pre>
-      <p>To serve this Mac as well:</p>
-      <pre class="cmd"><code>blessh server enable</code></pre>
-      <h3>Android</h3>
-      <p><a href="https://github.com/lomalkin/connectbot-blessh/releases">ConnectBot blessh</a>: ConnectBot with a blessh transport.</p>
-    </div>
-  </div>
-  <h3>Use</h3>
-  <pre class="cmd"><code>blessh                               <span class="c"># pick a server from a list</span>
-blessh alice@my-pi                   <span class="c"># connect by name</span>
-blessh -L 8080:localhost:80 my-pi    <span class="c"># any ssh option or command</span></code></pre>
-  <p class="sub">More in the <a href="https://github.com/lomalkin/blessh#readme">README</a>.</p>
 </section>
 
 <section id="platforms">
@@ -162,8 +203,33 @@ blessh -L 8080:localhost:80 my-pi    <span class="c"># any ssh option or command
   <a href="https://github.com/lomalkin/blessh/releases">Releases</a>
   <a href="https://github.com/lomalkin/blessh/blob/dev/docs/protocol.md">Protocol</a>
   <a href="https://github.com/lomalkin/blessh/blob/dev/docs/SECURITY.md">Security</a>
-  <span>BSD 2-Clause</span>
 </footer>
+
+<script>
+for (const pre of document.querySelectorAll("pre[data-copy]")) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "copy";
+  button.textContent = "Copy";
+  button.addEventListener("click", async () => {
+    const text = pre.querySelector("code").textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(pre.querySelector("code"));
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      document.execCommand("copy");
+      selection.removeAllRanges();
+    }
+    button.textContent = "Copied";
+    setTimeout(() => { button.textContent = "Copy"; }, 1500);
+  });
+  pre.append(button);
+}
+</script>
 
 </body>
 </html>
