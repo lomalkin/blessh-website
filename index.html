@@ -35,8 +35,22 @@
     <a class="button primary" href="#install">Install</a>
     <a class="button" href="https://github.com/lomalkin/blessh">GitHub</a>
   </p>
-  <img class="demo" src="assets/demo.gif" width="1200" height="620"
-       alt="blessh lists the servers in range; a key press opens an SSH session on a Raspberry Pi">
+  <div class="demos">
+    <input type="radio" name="demo" id="demo-connect" checked>
+    <label for="demo-connect">Connect</label>
+    <input type="radio" name="demo" id="demo-wifi">
+    <label for="demo-wifi">Bring Wi-Fi back</label>
+    <input type="radio" name="demo" id="demo-copy">
+    <label for="demo-copy">Copy a file</label>
+    <div class="frames">
+      <img src="assets/connect.gif" width="1200" height="320"
+           alt="blessh lists the servers in range; a key press opens an SSH session on a Raspberry Pi">
+      <img src="assets/wifi.gif" width="1200" height="320" loading="lazy"
+           alt="In a blessh session on a board whose Wi-Fi is down: a ping fails, nmcli brings the connection up, the ping answers">
+      <img src="assets/copy.gif" width="1200" height="320" loading="lazy"
+           alt="scp copies a file to the board through blessh; blessh runs ls there to show it">
+    </div>
+  </div>
 </section>
 
 <section id="how">
