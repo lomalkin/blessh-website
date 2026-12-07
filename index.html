@@ -15,7 +15,7 @@
   <nav>
     <a href="#install">Install</a>
     <a href="#use">Use</a>
-    <a href="#faq">Questions</a>
+    <a href="#faq">FAQ</a>
     <a href="#platforms">Platforms</a>
     <a href="https://github.com/lomalkin/blessh">GitHub</a>
   </nav>
@@ -171,16 +171,16 @@
   <h2>Principles</h2>
   <div class="facts">
     <div class="card">
-      <h3>Security is SSH's</h3>
-      <p>The client pins the host key; users log in with their keys or password. The Bluetooth link is not paired.</p>
+      <h3>No pairing</h3>
+      <p>The devices are not paired and no PIN is asked. SSH does the protecting: the client pins the host key, users log in with their keys or password.</p>
     </div>
     <div class="card">
-      <h3>Your sshd, your rules</h3>
+      <h3>Same keys, same logins</h3>
       <p><code>sshd_config</code> and <code>authorized_keys</code> work as before, now over Bluetooth too.</p>
     </div>
     <div class="card">
-      <h3>The system stays as it is</h3>
-      <p>The Bluetooth stack is not reconfigured; other Bluetooth devices keep working.</p>
+      <h3>Minimal changes to the system</h3>
+      <p>Other Bluetooth devices keep working, and there is nothing to set up.</p>
     </div>
     <div class="card">
       <h3>An open protocol</h3>
@@ -217,7 +217,7 @@
       <p>SSH, end to end, as over any network you do not trust. blessh adds no keys or passwords of its own. Compare the host key fingerprint on the first connection.</p>
     </div>
     <div class="card">
-      <h3>Found a vulnerability?</h3>
+      <h3>Found a security problem?</h3>
       <p>Report it in private: the Security tab of the <a href="https://github.com/lomalkin/blessh/security">repository</a>, "Report a vulnerability". The threat model is in <a href="https://github.com/lomalkin/blessh/blob/dev/docs/SECURITY.md">SECURITY.md</a>.</p>
     </div>
   </div>
@@ -228,17 +228,16 @@
   <dl class="compare">
     <div><dt>A serial cable</dt><dd>Works, if you have the cable with you and can reach the pins.</dd></div>
     <div><dt>A monitor and a keyboard</dt><dd>Works, if they are at hand, with the right HDMI adapter.</dd></div>
-    <div><dt>A Wi-Fi access point on the board</dt><dd>Somebody has to set it up first, and your laptop or phone is off the internet while it is connected.</dd></div>
+    <div><dt>A Wi-Fi access point</dt><dd>Somebody has to set it up on the board first, and your laptop or phone is off the internet while it is connected.</dd></div>
     <div class="ours"><dt>blessh</dt><dd>Nothing to carry and no network to join. It has to be installed on the board before you need it.</dd></div>
   </dl>
 </section>
 
 <section id="faq">
-  <h2>Questions</h2>
+  <h2>FAQ</h2>
   <dl class="faq">
     <div><dt>Do I have to pair the devices?</dt><dd>No. There is no pairing and no PIN.</dd></div>
     <div><dt>How fast is it?</dt><dd>Up to about 30&nbsp;KB/s, less on small boards. Fine for a terminal and small files, slow for big downloads.</dd></div>
-    <div><dt>How far does it reach?</dt><dd>Bluetooth range: a device nearby.</dd></div>
     <div><dt>Will the server show up in Bluetooth device lists?</dt><dd>On Linux no: only blessh clients find it. On macOS the system decides. <a href="https://github.com/lomalkin/blessh/blob/dev/docs/linux.md#visibility">More</a></dd></div>
     <div><dt>Does it work with an iPhone?</dt><dd>Not yet: there is no client for iOS. Android has one.</dd></div>
     <div><dt>My Linux has no package. What now?</dt><dd>Packages exist for Debian, Ubuntu and Raspberry Pi OS, 64-bit. Elsewhere, <a href="https://github.com/lomalkin/blessh/blob/dev/docs/development.md">build it</a>, or <a href="https://github.com/lomalkin/blessh/issues">open an issue</a> and say what you need.</dd></div>
@@ -251,6 +250,7 @@
 <p class="feedback">Something missing or not working? <a href="https://github.com/lomalkin/blessh/issues">Open an issue on GitHub.</a></p>
 
 <footer>
+  <a href="#install">Install</a>
   <a href="https://github.com/lomalkin/blessh">GitHub</a>
   <a href="https://github.com/lomalkin/blessh/releases">Releases</a>
   <a href="https://github.com/lomalkin/blessh/blob/dev/docs/protocol.md">Protocol</a>
