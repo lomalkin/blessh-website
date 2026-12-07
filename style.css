@@ -329,6 +329,7 @@ pre.cmd.big { display: inline-block; font-size: 1.15rem; padding: 0.9rem 1.5rem;
 .os-name p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9rem; }
 .os-cmds .label { margin: 0 0 0.35rem; color: var(--muted); font-size: 0.92rem; }
 .os-cmds pre.cmd { margin: 0 0 1rem; }
+.os-cmds .buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 0.75rem; }
 .os-cmds > :last-child { margin-bottom: 0; }
 
 /* Use */
