@@ -31,50 +31,59 @@
     <a class="button primary" href="#install">Install</a>
     <a class="button" href="https://github.com/lomalkin/blessh">GitHub</a>
   </p>
-  <ul class="chips">
-    <li>no pairing</li>
-    <li>no network</li>
-    <li>no IP address</li>
-    <li>nothing to configure</li>
-  </ul>
   <img class="demo" src="assets/demo.gif" width="1200" height="620"
        alt="blessh lists the servers in range; a key press opens an SSH session on a Raspberry Pi">
 </section>
 
 <section id="how">
   <h2>How it works</h2>
-  <div class="diagram" role="img"
-       aria-label="The ssh program runs blessh as its ProxyCommand. blessh carries the SSH stream over a Bluetooth LE channel to the blessh server, which hands it to the system sshd.">
-    <div class="side">
-      <div class="where">Your laptop or phone</div>
-      <div class="parts">
-        <span class="part sys">ssh</span>
-        <span class="arrow" aria-hidden="true"></span>
-        <span class="part own">blessh</span>
-      </div>
-      <div class="note">the system ssh, with blessh as its ProxyCommand</div>
-    </div>
-    <div class="link">
-      <div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="where">Bluetooth LE</div>
-      <div class="note">L2CAP channel<br>GATT stream as fallback</div>
-    </div>
-    <div class="side">
-      <div class="where">A device nearby</div>
-      <div class="parts">
-        <span class="part own">blessh server</span>
-        <span class="arrow" aria-hidden="true"></span>
-        <span class="part sys">sshd</span>
-      </div>
-      <div class="note">the system sshd, with its own keys and settings</div>
-    </div>
-    <div class="tunnel">one ordinary SSH session, end to end: SSH encrypts and authenticates, the radio link only carries bytes</div>
+  <div class="scroll">
+  <svg class="scheme" viewBox="0 0 960 330" role="img" aria-labelledby="scheme-title">
+    <title id="scheme-title">You type blessh alice@my-pi. blessh runs the system ssh, and ssh runs blessh proxy as its ProxyCommand. The proxy carries the SSH stream over a Bluetooth LE channel to the blessh server on the device, which starts the system sshd for the session. The SSH session runs end to end between ssh and sshd.</title>
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="head"/></marker>
+    </defs>
+
+    <rect class="machine" x="20" y="24" width="410" height="226" rx="12"/>
+    <text class="where" x="40" y="50">YOUR COMPUTER</text>
+    <rect class="machine" x="580" y="24" width="360" height="226" rx="12"/>
+    <text class="where" x="600" y="50">A DEVICE NEARBY</text>
+
+    <rect class="term" x="40" y="68" width="230" height="40" rx="7"/>
+    <text class="typed" x="56" y="94"><tspan class="dim">$ </tspan>blessh alice@my-pi</text>
+    <line class="flow" x1="90" y1="108" x2="90" y2="150" marker-end="url(#arrow)"/>
+    <text class="label" x="102" y="134">runs</text>
+
+    <rect class="sys" x="40" y="152" width="100" height="44" rx="7"/>
+    <text class="node" x="90" y="180">ssh</text>
+    <line class="flow" x1="140" y1="174" x2="258" y2="174" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text class="label mid" x="199" y="164">ProxyCommand</text>
+    <rect class="own" x="260" y="152" width="150" height="44" rx="7"/>
+    <text class="node on" x="335" y="180">blessh proxy</text>
+
+    <line class="radio" x1="410" y1="174" x2="598" y2="174" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text class="label mid strong" x="505" y="160">Bluetooth LE</text>
+    <text class="label mid" x="505" y="196">L2CAP channel</text>
+    <text class="label mid" x="505" y="214">GATT as fallback</text>
+
+    <rect class="own" x="600" y="152" width="160" height="44" rx="7"/>
+    <text class="node on" x="680" y="180">blessh server</text>
+    <line class="flow" x1="760" y1="174" x2="818" y2="174" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text class="label mid" x="789" y="164">starts</text>
+    <rect class="sys" x="820" y="152" width="100" height="44" rx="7"/>
+    <text class="node" x="870" y="180">sshd</text>
+
+    <path class="session" d="M90 198V292H870V198" marker-start="url(#arrow-s)" marker-end="url(#arrow-s)"/>
+    <defs><marker id="arrow-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="head-s"/></marker></defs>
+    <text class="label mid session-label" x="480" y="282">one SSH session, end to end: encrypted and authenticated by SSH</text>
+    <text class="label mid" x="480" y="316">the system's own ssh and sshd, with your keys and settings</text>
+  </svg>
   </div>
 </section>
 
 <section id="install">
   <h2>Install</h2>
-  <p class="sub">One program, <code>blessh</code>, is the client and the server.</p>
+  <p class="sub">One package has the client and the server. The server is off until you turn it on.</p>
 
   <div class="os">
     <div class="os-name">
@@ -82,11 +91,11 @@
       <p>Debian, Ubuntu, Raspberry Pi OS</p>
     </div>
     <div class="os-cmds">
-      <p class="label">On the device to log in to: client and server, the server on</p>
+      <p class="label">Client and server</p>
       <pre class="cmd" data-copy><code>curl -fsSL https://blessh.org/install.sh | sh -s -- --server</code></pre>
-      <p class="label">On the machine you log in from: client only</p>
+      <p class="label">Client only</p>
       <pre class="cmd" data-copy><code>curl -fsSL https://blessh.org/install.sh | sh</code></pre>
-      <p class="label">No curl? <code>wget -qO- https://blessh.org/install.sh | sh</code> does the same.</p>
+      <p class="label">No <code>curl</code>? <code>wget -qO- https://blessh.org/install.sh | sh</code> does the same.</p>
     </div>
   </div>
 
@@ -96,10 +105,10 @@
       <p>Homebrew</p>
     </div>
     <div class="os-cmds">
-      <p class="label">The client</p>
+      <p class="label">Client only</p>
       <pre class="cmd" data-copy><code>brew install lomalkin/tap/blessh</code></pre>
-      <p class="label">To log in to this Mac as well (optional)</p>
-      <pre class="cmd" data-copy><code>blessh server enable</code></pre>
+      <p class="label">Client and server</p>
+      <pre class="cmd" data-copy><code>brew install lomalkin/tap/blessh &amp;&amp; blessh server enable</code></pre>
     </div>
   </div>
 
@@ -124,12 +133,16 @@
 
 <section id="use">
   <h2>Use</h2>
-  <div class="anatomy" role="img" aria-label="blessh alice@my-pi: alice is the user on the device, my-pi is the name the server advertises, by default its host name.">
-    <pre class="cmd big"><code><span class="prompt">$</span> blessh <span class="u">alice</span>@<span class="n">my-pi</span></code></pre>
-    <div class="legend2">
-      <span><code class="tag u">alice</code> the user on the device</span>
-      <span><code class="tag n">my-pi</code> the name the server advertises: its host name</span>
-    </div>
+  <svg class="anatomy" viewBox="0 0 420 150" role="img" aria-labelledby="anatomy-title">
+    <title id="anatomy-title">blessh alice@my-pi: alice is the user on the device, my-pi is the server's name, its host name.</title>
+    <text class="label mid" x="231" y="18">the user on the device</text>
+    <path class="tick u" d="M231 26V44"/>
+    <rect class="term" x="50" y="48" width="320" height="52" rx="9"/>
+    <text class="typed big" y="82"><tspan class="dim" x="70" textLength="28">$ </tspan><tspan x="98" textLength="98">blessh </tspan><tspan class="u" x="196" textLength="70">alice</tspan><tspan x="266" textLength="14">@</tspan><tspan class="n" x="280" textLength="70">my-pi</tspan></text>
+    <path class="tick u" d="M196 90H266"/>
+    <path class="tick n" d="M280 90H350M315 104V122"/>
+    <text class="label mid" x="315" y="140">the server's name: its host name</text>
+  </svg>
   </div>
   <dl class="uses">
     <div><dt><pre class="cmd" data-copy><code>blessh</code></pre></dt><dd>Lists the servers in range. Press a server's key to open a session.</dd></div>
@@ -205,7 +218,7 @@
     </tbody>
   </table>
   </div>
-  <p class="more"><b>Not written yet:</b> clients for iOS, Windows and the web. The <a href="https://github.com/lomalkin/blessh/blob/dev/docs/protocol.md">protocol</a> is open, so they can be. <a href="https://github.com/lomalkin/blessh/issues">Say which one you need.</a></p>
+  <p class="more">Need another platform? The <a href="https://github.com/lomalkin/blessh/blob/dev/docs/protocol.md">protocol</a> is open: a client can be written for it. <a href="https://github.com/lomalkin/blessh/issues">Tell us which one you need.</a></p>
   <p class="more"><a href="https://github.com/lomalkin/blessh/blob/dev/docs/hardware.md">Tested hardware and systems</a>, with the details.</p>
 </section>
 
@@ -214,7 +227,7 @@
   <div class="facts">
     <div class="card">
       <h3>What protects the session</h3>
-      <p>SSH, end to end, as over any network you do not trust. blessh adds no keys or passwords of its own. Compare the host key fingerprint on the first connection.</p>
+      <p>SSH, end to end, as over any network you do not trust. <code>blessh</code> adds no keys or passwords of its own. Compare the host key fingerprint on the first connection.</p>
     </div>
     <div class="card">
       <h3>Found a security problem?</h3>
@@ -241,7 +254,7 @@
     <div><dt>Will the server show up in Bluetooth device lists?</dt><dd>On Linux no: only blessh clients find it. On macOS the system decides. <a href="https://github.com/lomalkin/blessh/blob/dev/docs/linux.md#visibility">More</a></dd></div>
     <div><dt>Does it work with an iPhone?</dt><dd>Not yet: there is no client for iOS. Android has one.</dd></div>
     <div><dt>My Linux has no package. What now?</dt><dd>Packages exist for Debian, Ubuntu and Raspberry Pi OS, 64-bit. Elsewhere, <a href="https://github.com/lomalkin/blessh/blob/dev/docs/development.md">build it</a>, or <a href="https://github.com/lomalkin/blessh/issues">open an issue</a> and say what you need.</dd></div>
-    <div><dt>Does network SSH have to be on?</dt><dd>No. The server needs OpenSSH installed, not listening on the network. <a href="https://github.com/lomalkin/blessh/blob/dev/docs/linux.md#requirements">More</a></dd></div>
+    <div><dt>Does network SSH have to be on?</dt><dd>No. The server needs <code>sshd</code> installed, not listening on the network. <a href="https://github.com/lomalkin/blessh/blob/dev/docs/linux.md#requirements">More</a></dd></div>
   </dl>
 </section>
 
