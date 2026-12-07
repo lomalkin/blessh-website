@@ -82,9 +82,10 @@
     </div>
     <div class="os-cmds">
       <p class="label">On the device to log in to: client and server, the server on</p>
-      <pre class="cmd" data-copy><code>curl -fsSL https://github.com/lomalkin/blessh/releases/latest/download/install.sh | sh -s -- --server</code></pre>
+      <pre class="cmd" data-copy><code>curl -fsSL https://blessh.org/install.sh | sh -s -- --server</code></pre>
       <p class="label">On the machine you log in from: client only</p>
-      <pre class="cmd" data-copy><code>curl -fsSL https://github.com/lomalkin/blessh/releases/latest/download/install.sh | sh</code></pre>
+      <pre class="cmd" data-copy><code>curl -fsSL https://blessh.org/install.sh | sh</code></pre>
+      <p class="label">No curl? <code>wget -qO- https://blessh.org/install.sh | sh</code> does the same.</p>
     </div>
   </div>
 
@@ -101,18 +102,21 @@
     </div>
   </div>
 
-  <div class="os">
+  <div class="os" id="android">
     <div class="os-name">
       <h3>Android</h3>
-      <p>7 and later</p>
+      <p>10 and later</p>
     </div>
-    <div class="os-cmds">
-      <p class="label">The client: ConnectBot with a blessh transport</p>
-      <p class="buttons">
-        <a class="button" href="https://github.com/lomalkin/connectbot-blessh/releases/latest">Download the APK</a>
-        <a class="button" href="obtainium://add/https://github.com/lomalkin/connectbot-blessh">Add to Obtainium</a>
-      </p>
-      <p class="label">The app does not update itself. <a href="https://obtainium.imranr.dev/">Obtainium</a> on the phone follows the releases; the second button works there.</p>
+    <div class="os-cmds android">
+      <div>
+        <p class="label">The client: ConnectBot with a blessh transport</p>
+        <p class="buttons">
+          <a class="button" href="https://github.com/lomalkin/connectbot-blessh/releases/latest">Download the APK</a>
+          <a class="badge" href="obtainium://add/https://github.com/lomalkin/connectbot-blessh"><img src="assets/obtainium-badge.png" width="646" height="250" alt="Get it on Obtainium"></a>
+        </p>
+        <p class="label">The app does not update itself. <a href="https://obtainium.imranr.dev/">Obtainium</a> on the phone follows the releases; its button works there.</p>
+      </div>
+      <a class="qr" href="#android"><img src="assets/qr-android.svg" width="132" height="132" alt="QR code: this section, to open on the phone"><span>open on the phone</span></a>
     </div>
   </div>
 </section>
@@ -174,7 +178,7 @@
 
 <section id="platforms">
   <h2>Platforms</h2>
-  <p class="sub">What works today. The <a href="https://github.com/lomalkin/blessh/blob/dev/docs/protocol.md">protocol</a> is open, so other clients and servers can be written.</p>
+  <p class="sub">What works today, and over which transport.</p>
   <div class="scroll">
   <table class="matrix">
     <colgroup><col class="c0"><col><col></colgroup>
@@ -184,19 +188,12 @@
     <tbody>
       <tr><th>Linux</th><td class="full">L2CAP + GATT fallback</td><td class="full">L2CAP</td></tr>
       <tr><th>macOS</th><td class="full">L2CAP</td><td class="full">L2CAP</td></tr>
-      <tr><th>Android 10 and later</th><td class="full">L2CAP + GATT fallback</td><td class="full">L2CAP</td></tr>
-      <tr><th>Android 7 to 9</th><td class="limited">GATT</td><td class="soon">coming soon</td></tr>
-      <tr><th>iOS</th><td class="soon">coming soon</td><td class="soon">coming soon</td></tr>
-      <tr><th>Windows</th><td class="soon">coming soon</td><td class="soon">coming soon</td></tr>
-      <tr><th>Web</th><td class="soon">coming soon</td><td class="soon">coming soon</td></tr>
+      <tr><th>Android</th><td class="full">L2CAP + GATT fallback</td><td class="full">L2CAP</td></tr>
     </tbody>
   </table>
   </div>
-  <ul class="legend">
-    <li><span class="dot full"></span><b>L2CAP</b>: a Bluetooth LE channel, the main transport</li>
-    <li><span class="dot limited"></span><b>GATT</b>: a stream over GATT, for platforms without L2CAP; slower</li>
-    <li><span class="dot soon"></span><b>coming soon</b>: one side is not written yet</li>
-  </ul>
+  <p class="more"><b>Not written yet:</b> clients for iOS, Windows and the web. The <a href="https://github.com/lomalkin/blessh/blob/dev/docs/protocol.md">protocol</a> is open, so they can be. <a href="https://github.com/lomalkin/blessh/issues">Say which one you need.</a></p>
+  <p class="more"><a href="https://github.com/lomalkin/blessh/blob/dev/docs/hardware.md">Tested hardware and systems</a>, with the details.</p>
 </section>
 
 </main>

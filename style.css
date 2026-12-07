@@ -329,7 +329,11 @@ pre.cmd.big { display: inline-block; font-size: 1.15rem; padding: 0.9rem 1.5rem;
 .os-name p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9rem; }
 .os-cmds .label { margin: 0 0 0.35rem; color: var(--muted); font-size: 0.92rem; }
 .os-cmds pre.cmd { margin: 0 0 1rem; }
-.os-cmds .buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 0.75rem; }
+.os-cmds .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 0.75rem; }
+.os-cmds.android { display: flex; gap: 1.5rem; justify-content: space-between; align-items: flex-start; }
+.badge img { display: block; height: 3rem; width: auto; }
+.qr { flex: none; text-align: center; font-size: 0.8rem; color: var(--muted); text-decoration: none; }
+.qr img { display: block; width: 7.5rem; height: 7.5rem; border-radius: 6px; margin-bottom: 0.3rem; }
 .os-cmds > :last-child { margin-bottom: 0; }
 
 /* Use */
@@ -362,16 +366,8 @@ pre.cmd.big { display: inline-block; font-size: 1.15rem; padding: 0.9rem 1.5rem;
 
 .matrix td { font-weight: 600; font-size: 0.95rem; }
 .matrix td.full { background: var(--full); color: #fff; }
-.matrix td.limited { background: var(--limited); color: #1b1d21; }
-.matrix td.soon { border: 1.5px dashed var(--soon); color: var(--muted); font-weight: 400; }
-
-.legend { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 0.4rem; font-size: 0.92rem; color: var(--fg); }
-.legend b { font-weight: 700; }
-
-.dot { display: inline-block; width: 0.85rem; height: 0.85rem; border-radius: 3px; margin-right: 0.5rem; vertical-align: -0.08em; }
-.dot.full { background: var(--full); }
-.dot.limited { background: var(--limited); }
-.dot.soon { border: 1.5px dashed var(--soon); }
+.more { margin: 1rem 0 0; color: var(--muted); }
+.more b { color: var(--fg); }
 
 footer {
   display: flex;
@@ -389,6 +385,7 @@ footer a { color: var(--muted); }
 @media (max-width: 44rem) {
   .diagram { grid-template-columns: 1fr; }
   .os { grid-template-columns: 1fr; }
+  .qr { display: none; }
   .uses > div { grid-template-columns: 1fr; margin-bottom: 1rem; }
   .diagram .link { padding: 0.25rem; }
   section { padding: 2.25rem 0; }
