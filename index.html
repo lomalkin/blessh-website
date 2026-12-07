@@ -118,8 +118,8 @@
   <div class="anatomy" role="img" aria-label="blessh alice@my-pi: alice is the user on the device, my-pi is the name the server advertises, by default its host name.">
     <pre class="cmd big"><code><span class="prompt">$</span> blessh <span class="u">alice</span>@<span class="n">my-pi</span></code></pre>
     <div class="legend2">
-      <span><i class="u"></i>the user on the device</span>
-      <span><i class="n"></i>the name the server advertises: its host name</span>
+      <span><code class="tag u">alice</code> the user on the device</span>
+      <span><code class="tag n">my-pi</code> the name the server advertises: its host name</span>
     </div>
   </div>
   <dl class="uses">
@@ -170,29 +170,28 @@
 
 <section id="platforms">
   <h2>Platforms</h2>
-  <p class="sub">Every client works with every server. The cell says how.</p>
+  <p class="sub">The protocol links any client to any server. The table shows what is written today.</p>
   <div class="scroll">
   <table class="matrix">
+    <colgroup><col class="c0"><col><col></colgroup>
     <thead>
-      <tr><th rowspan="2" class="corner">Client</th><th colspan="2">Server</th></tr>
-      <tr><th>Linux<small>BlueZ 5.55 or later</small></th><th>macOS</th></tr>
+      <tr><th class="corner">Client</th><th>Linux server</th><th>macOS server</th></tr>
     </thead>
     <tbody>
-      <tr><th>Linux</th><td class="full">L2CAP<small>GATT stream as fallback</small></td><td class="full">L2CAP</td></tr>
+      <tr><th>Linux</th><td class="full">L2CAP + GATT fallback</td><td class="full">L2CAP</td></tr>
       <tr><th>macOS</th><td class="full">L2CAP</td><td class="full">L2CAP</td></tr>
-      <tr><th>Android 10 and later</th><td class="full">L2CAP<small>GATT stream as fallback</small></td><td class="full">L2CAP</td></tr>
-      <tr><th>Android 7 to 9</th><td class="limited">GATT stream</td><td class="none">no</td></tr>
-      <tr><th>iOS</th><td class="planned">planned<small>L2CAP</small></td><td class="planned">planned<small>L2CAP</small></td></tr>
-      <tr><th>Windows</th><td class="planned">planned<small>GATT stream</small></td><td class="none">no</td></tr>
-      <tr><th>Web<small>Chrome, Edge</small></th><td class="planned">planned<small>GATT stream</small></td><td class="none">no</td></tr>
+      <tr><th>Android 10 and later</th><td class="full">L2CAP + GATT fallback</td><td class="full">L2CAP</td></tr>
+      <tr><th>Android 7 to 9</th><td class="limited">GATT</td><td class="notyet">not yet</td></tr>
+      <tr><th>iOS</th><td class="notyet">not yet</td><td class="notyet">not yet</td></tr>
+      <tr><th>Windows</th><td class="notyet">not yet</td><td class="notyet">not yet</td></tr>
+      <tr><th>Web</th><td class="notyet">not yet</td><td class="notyet">not yet</td></tr>
     </tbody>
   </table>
   </div>
   <ul class="legend">
-    <li><span class="dot full"></span><b>L2CAP channel</b>: full speed, several sessions at once</li>
-    <li><span class="dot limited"></span><b>GATT stream</b>: works everywhere, a few KB/s, one session</li>
-    <li><span class="dot planned"></span><b>planned</b>: the protocol allows it, no client yet</li>
-    <li><span class="dot none"></span><b>no</b>: the platform has no L2CAP API, and the macOS server serves L2CAP only</li>
+    <li><span class="dot full"></span><b>L2CAP</b>: a Bluetooth LE channel, the main transport</li>
+    <li><span class="dot limited"></span><b>GATT</b>: a stream over GATT, for platforms without L2CAP; slower</li>
+    <li><span class="dot notyet"></span><b>not yet</b>: the protocol covers it, one side is not written</li>
   </ul>
 </section>
 

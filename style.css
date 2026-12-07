@@ -9,10 +9,9 @@
   --code-muted: #8a93a0;
   --accent: #1d5fd0;
   --own: #1d5fd0;
-  --full: #1f8a4c;
-  --limited: #b7791f;
-  --planned: #6b7280;
-  --none: #b4b8bf;
+  --full: #15803d;
+  --limited: #f5b83d;
+  --notyet: #6b7280;
   --width: 60rem;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -28,10 +27,9 @@
     --code-bg: #07090c;
     --accent: #6ea8ff;
     --own: #6ea8ff;
-    --full: #4cc47f;
-    --limited: #e0a84a;
-    --planned: #8d95a1;
-    --none: #4a505a;
+    --full: #1f9d55;
+    --limited: #f5b83d;
+    --notyet: #8d95a1;
   }
 }
 
@@ -337,11 +335,11 @@ pre.cmd.big { display: inline-block; font-size: 1.15rem; padding: 0.9rem 1.5rem;
 
 .anatomy { text-align: center; margin-bottom: 1.75rem; }
 .anatomy pre.cmd.big { margin-bottom: 0.75rem; }
-.anatomy .u, .legend2 i.u { color: #f0b35a; }
-.anatomy .n, .legend2 i.n { color: #7fd4a0; }
+.anatomy .u, .tag.u { color: #ffb020; font-weight: 700; }
+.anatomy .n, .tag.n { color: #35d6ff; font-weight: 700; }
 
-.legend2 { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.75rem; font-size: 0.92rem; color: var(--muted); }
-.legend2 i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 3px; margin-right: 0.45rem; background: currentColor; }
+.legend2 { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.75rem; font-size: 0.95rem; }
+.tag { background: var(--code-bg); border-radius: 5px; padding: 0.15rem 0.5rem; margin-right: 0.35rem; }
 
 .uses { margin: 0; }
 .uses > div { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 0.25rem 1.5rem; align-items: center; margin-bottom: 0.6rem; }
@@ -353,28 +351,26 @@ pre.cmd.big { display: inline-block; font-size: 1.15rem; padding: 0.9rem 1.5rem;
 
 .scroll { overflow-x: auto; }
 
-.matrix { border-collapse: separate; border-spacing: 4px; width: 100%; min-width: 30rem; }
+.matrix { border-collapse: separate; border-spacing: 4px; width: 100%; min-width: 30rem; table-layout: fixed; }
+.matrix .c0 { width: 30%; }
 
-.matrix th, .matrix td { padding: 0.6rem 0.75rem; border-radius: 6px; text-align: center; }
-.matrix thead th { color: var(--muted); font-weight: 600; font-size: 0.92rem; }
+.matrix th, .matrix td { padding: 0.65rem 0.75rem; border-radius: 6px; text-align: center; white-space: nowrap; }
+.matrix thead th { font-weight: 700; }
 .matrix tbody th { text-align: left; font-weight: 600; background: var(--panel); }
-.matrix .corner { text-align: left; vertical-align: bottom; }
-.matrix small { display: block; font-weight: 400; font-size: 0.78rem; opacity: 0.85; }
+.matrix .corner { text-align: left; color: var(--muted); font-weight: 600; }
 
 .matrix td { font-weight: 600; font-size: 0.95rem; }
-.matrix td.full { background: color-mix(in srgb, var(--full) 16%, transparent); color: var(--full); }
-.matrix td.limited { background: color-mix(in srgb, var(--limited) 18%, transparent); color: var(--limited); }
-.matrix td.planned { border: 1.5px dashed var(--planned); color: var(--planned); font-weight: 400; }
-.matrix td.none { color: var(--none); font-weight: 400; }
+.matrix td.full { background: var(--full); color: #fff; }
+.matrix td.limited { background: var(--limited); color: #1b1d21; }
+.matrix td.notyet { border: 1.5px dashed var(--notyet); color: var(--muted); font-weight: 400; }
 
-.legend { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.4rem 2rem; font-size: 0.9rem; color: var(--muted); }
-.legend b { color: var(--fg); font-weight: 600; }
+.legend { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 0.4rem; font-size: 0.92rem; color: var(--fg); }
+.legend b { font-weight: 700; }
 
-.dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 3px; margin-right: 0.5rem; vertical-align: baseline; }
+.dot { display: inline-block; width: 0.85rem; height: 0.85rem; border-radius: 3px; margin-right: 0.5rem; vertical-align: -0.08em; }
 .dot.full { background: var(--full); }
 .dot.limited { background: var(--limited); }
-.dot.planned { border: 1.5px dashed var(--planned); }
-.dot.none { background: var(--none); }
+.dot.notyet { border: 1.5px dashed var(--notyet); }
 
 footer {
   display: flex;
