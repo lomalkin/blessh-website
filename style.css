@@ -11,7 +11,7 @@
   --own: #1d5fd0;
   --full: #15803d;
   --limited: #f5b83d;
-  --notyet: #6b7280;
+  --soon: #6b7280;
   --width: 60rem;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -29,7 +29,7 @@
     --own: #6ea8ff;
     --full: #1f9d55;
     --limited: #f5b83d;
-    --notyet: #8d95a1;
+    --soon: #8d95a1;
   }
 }
 
@@ -362,7 +362,7 @@ pre.cmd.big { display: inline-block; font-size: 1.15rem; padding: 0.9rem 1.5rem;
 .matrix td { font-weight: 600; font-size: 0.95rem; }
 .matrix td.full { background: var(--full); color: #fff; }
 .matrix td.limited { background: var(--limited); color: #1b1d21; }
-.matrix td.notyet { border: 1.5px dashed var(--notyet); color: var(--muted); font-weight: 400; }
+.matrix td.soon { border: 1.5px dashed var(--soon); color: var(--muted); font-weight: 400; }
 
 .legend { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 0.4rem; font-size: 0.92rem; color: var(--fg); }
 .legend b { font-weight: 700; }
@@ -370,7 +370,7 @@ pre.cmd.big { display: inline-block; font-size: 1.15rem; padding: 0.9rem 1.5rem;
 .dot { display: inline-block; width: 0.85rem; height: 0.85rem; border-radius: 3px; margin-right: 0.5rem; vertical-align: -0.08em; }
 .dot.full { background: var(--full); }
 .dot.limited { background: var(--limited); }
-.dot.notyet { border: 1.5px dashed var(--notyet); }
+.dot.soon { border: 1.5px dashed var(--soon); }
 
 footer {
   display: flex;

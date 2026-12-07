@@ -170,7 +170,7 @@
 
 <section id="platforms">
   <h2>Platforms</h2>
-  <p class="sub">The protocol links any client to any server. The table shows what is written today.</p>
+  <p class="sub">What works today. The <a href="https://github.com/lomalkin/blessh/blob/dev/docs/protocol.md">protocol</a> is open, so other clients and servers can be written.</p>
   <div class="scroll">
   <table class="matrix">
     <colgroup><col class="c0"><col><col></colgroup>
@@ -181,17 +181,17 @@
       <tr><th>Linux</th><td class="full">L2CAP + GATT fallback</td><td class="full">L2CAP</td></tr>
       <tr><th>macOS</th><td class="full">L2CAP</td><td class="full">L2CAP</td></tr>
       <tr><th>Android 10 and later</th><td class="full">L2CAP + GATT fallback</td><td class="full">L2CAP</td></tr>
-      <tr><th>Android 7 to 9</th><td class="limited">GATT</td><td class="notyet">not yet</td></tr>
-      <tr><th>iOS</th><td class="notyet">not yet</td><td class="notyet">not yet</td></tr>
-      <tr><th>Windows</th><td class="notyet">not yet</td><td class="notyet">not yet</td></tr>
-      <tr><th>Web</th><td class="notyet">not yet</td><td class="notyet">not yet</td></tr>
+      <tr><th>Android 7 to 9</th><td class="limited">GATT</td><td class="soon">coming soon</td></tr>
+      <tr><th>iOS</th><td class="soon">coming soon</td><td class="soon">coming soon</td></tr>
+      <tr><th>Windows</th><td class="soon">coming soon</td><td class="soon">coming soon</td></tr>
+      <tr><th>Web</th><td class="soon">coming soon</td><td class="soon">coming soon</td></tr>
     </tbody>
   </table>
   </div>
   <ul class="legend">
     <li><span class="dot full"></span><b>L2CAP</b>: a Bluetooth LE channel, the main transport</li>
     <li><span class="dot limited"></span><b>GATT</b>: a stream over GATT, for platforms without L2CAP; slower</li>
-    <li><span class="dot notyet"></span><b>not yet</b>: the protocol covers it, one side is not written</li>
+    <li><span class="dot soon"></span><b>coming soon</b>: one side is not written yet</li>
   </ul>
 </section>
 
