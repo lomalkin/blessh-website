@@ -311,6 +311,21 @@ pre.cmd.big { display: inline-block; font-size: 1.15rem; padding: 0.9rem 1.5rem;
 .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .facts .card h3 { margin-top: 0; }
 
+/* Compare, questions */
+
+.compare { margin: 0; display: grid; gap: 0.5rem; }
+.compare > div { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 0.25rem 1.5rem; padding: 0.85rem 1.25rem; border: 1px solid var(--line); border-radius: 10px; }
+.compare dt { font-weight: 600; }
+.compare dd { margin: 0; color: var(--muted); }
+.compare .ours { border-color: var(--own); background: var(--panel); }
+.compare .ours dt { color: var(--own); font-family: var(--mono); }
+
+.faq { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; }
+.faq dt { font-weight: 600; margin-bottom: 0.25rem; }
+.faq dd { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+.feedback { max-width: var(--width); margin: 0 auto; padding: 0 1.25rem 2rem; color: var(--muted); }
+
 /* Install */
 
 .os {
@@ -385,6 +400,8 @@ footer a { color: var(--muted); }
   .diagram { grid-template-columns: 1fr; }
   .os { grid-template-columns: 1fr; }
   .facts { grid-template-columns: 1fr; }
+  .faq { grid-template-columns: 1fr; }
+  .compare > div { grid-template-columns: 1fr; }
   .qr { display: none; }
   .uses > div { grid-template-columns: 1fr; margin-bottom: 1rem; }
   .diagram .link { padding: 0.25rem; }

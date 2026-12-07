@@ -15,6 +15,7 @@
   <nav>
     <a href="#install">Install</a>
     <a href="#use">Use</a>
+    <a href="#faq">Questions</a>
     <a href="#platforms">Platforms</a>
     <a href="https://github.com/lomalkin/blessh">GitHub</a>
   </nav>
@@ -161,7 +162,7 @@
         <svg viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="3"/><path d="M21 37h6"/></svg>
       </div>
       <h3>From a phone</h3>
-      <p>A board in a backpack, a shell on Android. About 30&nbsp;KB/s: enough for a terminal and small files.</p>
+      <p>A board in a backpack, a shell on Android. Up to about 30&nbsp;KB/s: enough for a terminal and small files.</p>
     </div>
   </div>
 </section>
@@ -208,7 +209,46 @@
   <p class="more"><a href="https://github.com/lomalkin/blessh/blob/dev/docs/hardware.md">Tested hardware and systems</a>, with the details.</p>
 </section>
 
+<section id="security">
+  <h2>Security</h2>
+  <div class="facts">
+    <div class="card">
+      <h3>What protects the session</h3>
+      <p>SSH, end to end, as over any network you do not trust. blessh adds no keys or passwords of its own. Compare the host key fingerprint on the first connection.</p>
+    </div>
+    <div class="card">
+      <h3>Found a vulnerability?</h3>
+      <p>Report it in private: the Security tab of the <a href="https://github.com/lomalkin/blessh/security">repository</a>, "Report a vulnerability". The threat model is in <a href="https://github.com/lomalkin/blessh/blob/dev/docs/SECURITY.md">SECURITY.md</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <h2>Why not something else?</h2>
+  <dl class="compare">
+    <div><dt>A serial cable</dt><dd>Works, if you have the cable with you and can reach the pins.</dd></div>
+    <div><dt>A monitor and a keyboard</dt><dd>Works, if they are at hand, with the right HDMI adapter.</dd></div>
+    <div><dt>A Wi-Fi access point on the board</dt><dd>Somebody has to set it up first, and your laptop or phone is off the internet while it is connected.</dd></div>
+    <div class="ours"><dt>blessh</dt><dd>Nothing to carry and no network to join. It has to be installed on the board before you need it.</dd></div>
+  </dl>
+</section>
+
+<section id="faq">
+  <h2>Questions</h2>
+  <dl class="faq">
+    <div><dt>Do I have to pair the devices?</dt><dd>No. There is no pairing and no PIN.</dd></div>
+    <div><dt>How fast is it?</dt><dd>Up to about 30&nbsp;KB/s, less on small boards. Fine for a terminal and small files, slow for big downloads.</dd></div>
+    <div><dt>How far does it reach?</dt><dd>Bluetooth range: a device nearby.</dd></div>
+    <div><dt>Will the server show up in Bluetooth device lists?</dt><dd>On Linux no: only blessh clients find it. On macOS the system decides. <a href="https://github.com/lomalkin/blessh/blob/dev/docs/linux.md#visibility">More</a></dd></div>
+    <div><dt>Does it work with an iPhone?</dt><dd>Not yet: there is no client for iOS. Android has one.</dd></div>
+    <div><dt>My Linux has no package. What now?</dt><dd>Packages exist for Debian, Ubuntu and Raspberry Pi OS, 64-bit. Elsewhere, <a href="https://github.com/lomalkin/blessh/blob/dev/docs/development.md">build it</a>, or <a href="https://github.com/lomalkin/blessh/issues">open an issue</a> and say what you need.</dd></div>
+    <div><dt>Does network SSH have to be on?</dt><dd>No. The server needs OpenSSH installed, not listening on the network. <a href="https://github.com/lomalkin/blessh/blob/dev/docs/linux.md#requirements">More</a></dd></div>
+  </dl>
+</section>
+
 </main>
+
+<p class="feedback">Something missing or not working? <a href="https://github.com/lomalkin/blessh/issues">Open an issue on GitHub.</a></p>
 
 <footer>
   <a href="https://github.com/lomalkin/blessh">GitHub</a>
