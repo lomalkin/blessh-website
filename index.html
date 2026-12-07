@@ -168,12 +168,24 @@
 
 <section id="principles">
   <h2>Principles</h2>
-  <ul class="facts">
-    <li><b>Security is SSH's.</b> The client pins the host key; users log in with their keys or password. The Bluetooth link is not paired.</li>
-    <li><b>Your sshd, your rules.</b> <code>sshd_config</code> and <code>authorized_keys</code> work as before, now over Bluetooth too.</li>
-    <li><b>The system stays as it is.</b> The Bluetooth stack is not reconfigured; other Bluetooth devices keep working.</li>
-    <li><b>An open protocol.</b> A <a href="https://github.com/lomalkin/blessh/blob/dev/docs/protocol.md">specification</a> with test vectors, for other implementations.</li>
-  </ul>
+  <div class="facts">
+    <div class="card">
+      <h3>Security is SSH's</h3>
+      <p>The client pins the host key; users log in with their keys or password. The Bluetooth link is not paired.</p>
+    </div>
+    <div class="card">
+      <h3>Your sshd, your rules</h3>
+      <p><code>sshd_config</code> and <code>authorized_keys</code> work as before, now over Bluetooth too.</p>
+    </div>
+    <div class="card">
+      <h3>The system stays as it is</h3>
+      <p>The Bluetooth stack is not reconfigured; other Bluetooth devices keep working.</p>
+    </div>
+    <div class="card">
+      <h3>An open protocol</h3>
+      <p>A <a href="https://github.com/lomalkin/blessh/blob/dev/docs/protocol.md">specification</a> with test vectors, for other implementations.</p>
+    </div>
+  </div>
 </section>
 
 <section id="platforms">
